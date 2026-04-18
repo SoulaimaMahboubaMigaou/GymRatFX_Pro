@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.gymrat.controller.SubscriptionsController" spacing="12">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Gestion des abonnements" styleClass="h2"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="expiringLabel" text="-" styleClass="muted"/>
+        <Button text="Exporter CSV" onAction="#onExportCsv"/>
+        <Button text="Refrech" onAction="#onRefresh"/>
+    </HBox>
+
+    <VBox spacing="10" styleClass="card">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+        <GridPane hgap="10" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Client"/>
+            <ComboBox fx:id="clientBox" GridPane.columnIndex="1" prefWidth="420"/>
+
+            <Label text="Plan" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="planBox" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="420"/>
+
+            <Label text="Date début" GridPane.rowIndex="2"/>
+            <DatePicker fx:id="startDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Date fin" GridPane.rowIndex="3"/>
+            <Label fx:id="endDateLabel" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="h2"/>
+        </GridPane>
+
+        <HBox spacing="10">
+            <Button text="Créer abonnement" onAction="#onCreate"/>
+            <Button text="Activer/Désactiver" onAction="#onToggleActive"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="table" prefHeight="420">
+        <columns>
+            <TableColumn fx:id="colClient" text="Client" prefWidth="360"/>
+            <TableColumn fx:id="colPlan" text="Plan" prefWidth="170"/>
+            <TableColumn fx:id="colStart" text="Début" prefWidth="120"/>
+            <TableColumn fx:id="colEnd" text="Fin" prefWidth="120"/>
+            <TableColumn fx:id="colActive" text="Actif" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+</VBox>

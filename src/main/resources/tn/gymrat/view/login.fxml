@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tn.gymrat.controller.LoginController">
+    <center>
+        <VBox spacing="12" alignment="CENTER" maxWidth="340" styleClass="card">
+            <padding><Insets top="22" right="22" bottom="22" left="22"/></padding>
+
+            <Label text="GymRat Desktop App" styleClass="h1"/>
+            <Label text="Accès Réception (Admin)" styleClass="muted"/>
+
+            <PasswordField fx:id="codeField" promptText="Code confidentiel"/>
+            <Button text="Se connecter" onAction="#onLogin" maxWidth="Infinity"/>
+
+          
+        </VBox>
+    </center>
+</BorderPane>

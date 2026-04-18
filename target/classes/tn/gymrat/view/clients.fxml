@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.gymrat.controller.ClientsController" spacing="12">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Gestion des clients" styleClass="h2"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Rechercher (code / nom / tél)..." prefWidth="280"/>
+        <Button text="Exporter CSV" onAction="#onExportCsv"/>
+        <Button text="Refrech" onAction="#onRefresh"/>
+    </HBox>
+
+    <SplitPane dividerPositions="0.62">
+        <items>
+            <VBox spacing="8">
+    <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+                <TableView fx:id="table" prefHeight="520">
+                    <columns>
+                        <TableColumn  fx:id="colCode" text="Code" prefWidth="150" />
+                        <TableColumn fx:id="colName" text="Nom complet" prefWidth="240"/>
+                        <TableColumn fx:id="colPhone" text="Téléphone" prefWidth="150"/>
+                        <TableColumn fx:id="colEmail" text="Email" prefWidth="240"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="10" styleClass="card">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                <Label text="Formulaire" styleClass="h2" style="-fx-text-fill: #000000;"/>
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="90"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Prénom" styleClass="lf"/>
+                    <TextField fx:id="firstNameField" GridPane.columnIndex="1"/>
+
+                    <Label text="Nom" styleClass="lf" GridPane.rowIndex="1"/>
+                    <TextField fx:id="lastNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Téléphone" styleClass="lf" GridPane.rowIndex="2"/>
+                    <TextField fx:id="phoneField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Email" styleClass="lf" GridPane.rowIndex="3"/>
+                    <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                </GridPane>
+
+                <HBox spacing="10">
+                    <Button text="Ajouter" onAction="#onAdd" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Modifier" onAction="#onUpdate" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Supprimer" onAction="#onDelete" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <Label text="✔ Code client généré automatiquement (unique)." styleClass="muted"/>
+            </VBox>
+        </items>
+    </SplitPane>
+</VBox>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="tn.gymrat.controller.HomeController"
+      spacing="14">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Dashboard" styleClass="h2"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refrech" onAction="#onRefresh"/>
+    </HBox>
+
+    <HBox spacing="12">
+
+        <VBox styleClass="kpiCard" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Total Clients" styleClass="muted"/>
+            <Label fx:id="totalClientsLabel" text="0" styleClass="kpiValue"/>
+        </VBox>
+
+        <VBox styleClass="kpiCard" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Abonnements Actifs" styleClass="muted"/>
+            <Label fx:id="activeSubsLabel" text="0" styleClass="kpiValue"/>
+        </VBox>
+
+        <VBox styleClass="kpiCard" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Expirent (≤ 7 jours)" styleClass="muted"/>
+            <Label fx:id="expiringSoonLabel" text="0" styleClass="kpiValue"/>
+        </VBox>
+
+        <VBox styleClass="kpiCard" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Revenu estimé (actifs)" styleClass="muted"/>
+            <Label fx:id="revenueLabel" text="0 DT" styleClass="kpiValue"/>
+        </VBox>
+
+    </HBox>
+
+    <VBox styleClass="card" spacing="10">
+
+        <padding>
+            <Insets top="12" right="12" bottom="12" left="12"/>
+        </padding>
+
+        <Label text="Abonnements qui expirent bientôt" styleClass="h2"/>
+
+        <TableView fx:id="expiringTable" prefHeight="420">
+            <columns>
+                <TableColumn fx:id="colClient" text="Client" prefWidth="360"/>
+                <TableColumn fx:id="colPlan" text="Plan" prefWidth="160"/>
+                <TableColumn fx:id="colEnd" text="Fin" prefWidth="120"/>
+                <TableColumn fx:id="colDays" text="Jours restants" prefWidth="140"/>
+            </columns>
+        </TableView>
+
+        
+
+    </VBox>
+
+</VBox>

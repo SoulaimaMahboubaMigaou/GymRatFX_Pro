@@ -1,0 +1,31 @@
+
+.root { -fx-font-family: "System"; -fx-background-color: #0b1220; }
+.label { -fx-text-fill: #e5e7eb; }
+.text-field, .password-field, .combo-box, .date-picker {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+
+.button { -fx-background-radius: 12; -fx-padding: 8 14; }
+.topbar { -fx-padding: 12 16; -fx-background-color: rgba(255,255,255,0.06); }
+.topbarTitle { -fx-font-size: 16px; -fx-font-weight: bold; }
+.card { -fx-background-color: rgba(255,255,255,0.06); -fx-background-radius: 16; -fx-border-radius: 16; }
+.h1 { -fx-font-size: 26px; -fx-font-weight: bold; }
+.h2 { -fx-font-size: 18px; -fx-font-weight: bold; }
+.muted { -fx-text-fill: rgba(229,231,235,0.70); }
+.mutedSmall { -fx-text-fill: rgba(229,231,235,0.70); -fx-font-size: 11px; }
+.table-view { -fx-background-color: rgba(255,255,255,0.06); -fx-background-radius: 14; -fx-border-radius: 14; }
+.table-view .column-header .label {
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+.kpiCard {
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-padding: 14;
+}
+.kpiValue { -fx-font-size: 26px; -fx-font-weight: bold; }
+.lf {
+	-fx-text-fill: #000000;
+}
